@@ -110,6 +110,29 @@ html[data-nv=theme]::view-transition-old(root){animation:none}html[data-nv=theme
 .rp{z-index:0}.role .rp{display:none}
 /* v3 spacing + touch targets */
 .pg{padding-block:40px 32px}h2{margin:12px 0 16px}.grid{gap:20px}.sub{margin:52px 4px 20px}.stats,.bento,.help{gap:16px}.chips{gap:10px}.tools button,#bk{width:44px;height:44px}.chip{min-height:44px;padding-inline:16px}.btn{min-height:48px}.card{gap:14px;padding:24px}.card p,.lede,.why{line-height:1.5}.hero{padding-top:24px}.hero p{margin-bottom:32px}.tbg{padding:22px}.gn{color:var(--mute);font-size:14px;line-height:1.4;margin:-4px 0 14px}::selection{background:color-mix(in srgb,var(--ac) 28%,transparent)}:focus-visible{outline-offset:4px}
+/* ===== v5: spring physics, unhurried motion ===== */
+:root{--ease:cubic-bezier(.22,.9,.3,1);--spr:cubic-bezier(.34,1.3,.64,1)}
+@supports(transition-timing-function:linear(0,1)){:root{--ease:linear(0,0.0171,0.0603,0.1196,0.1879,0.26,0.3323,0.4025,0.469,0.5309,0.5877,0.6392,0.6854,0.7267,0.7633,0.7956,0.8239,0.8486,0.8701,0.8888,0.905,0.9189,0.9309,0.9412,0.95,0.9576,0.964,0.9695,0.9742,0.9782,0.9816,0.9845,0.9869,0.9889,0.9907,0.9922,0.9934,0.9945,0.9953,0.9961,0.9967,0.9972,0.9977,1);--spr:linear(0,0.0244,0.0871,0.174,0.2743,0.3795,0.4833,0.5814,0.6707,0.7498,0.8178,0.8748,0.9213,0.9581,0.9863,1.0071,1.0216,1.031,1.0362,1.0383,1.038,1.036,1.0329,1.0292,1.0252,1.0212,1.0173,1.0138,1.0106,1.0078,1.0055,1.0036,1.0021,1.0009,1,0.9993,0.9989,0.9987,0.9985,0.9985,0.9986,0.9987,0.9988,0.999,0.9991,0.9993,0.9994,1)}}
+html{--tdx:0px}html[data-td=r]{--tdx:48px}html[data-td=l]{--tdx:-48px}
+::view-transition-group(*){animation-duration:.85s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+html[data-nv=tab]::view-transition-old(root),html[data-nv=tab]::view-transition-new(root){mix-blend-mode:plus-lighter}
+@keyframes outL2{to{transform:translateX(-28%);filter:brightness(.8)}}@keyframes inR2{from{transform:translateX(100%)}}@keyframes outR2{to{transform:translateX(100%)}}@keyframes inL2{from{transform:translateX(-28%);filter:brightness(.8)}}@keyframes tabo{to{opacity:0;transform:translateX(calc(var(--tdx)*-.5))}}@keyframes tabi{from{opacity:0;transform:translateX(var(--tdx)) scale(1.012)}}
+html[data-nv=push]::view-transition-old(root){animation:.85s var(--ease) both outL2}
+html[data-nv=push]::view-transition-new(root){animation:.85s var(--ease) both inR2;z-index:2;box-shadow:-18px 0 50px rgba(0,0,0,.28)}
+html[data-nv=pop]::view-transition-old(root){animation:.85s var(--ease) both outR2;z-index:2;box-shadow:-18px 0 50px rgba(0,0,0,.28)}
+html[data-nv=pop]::view-transition-new(root){animation:.85s var(--ease) both inL2}
+html[data-nv=tab]::view-transition-old(root){animation:.5s ease-out both tabo}
+html[data-nv=tab]::view-transition-new(root){animation:.9s var(--ease) both tabi}
+:is(.btn,.chip,.card,.role,.cz,.lst a,.help button,#tabbar button,.tools button,#bk,.cnav>button,.paths button,.wg){transition:scale .8s var(--spr),translate .6s var(--ease),transform .6s var(--ease),background .3s,box-shadow .4s,opacity .4s}
+.card.tilt{transition:transform .45s cubic-bezier(.2,.8,.2,1),scale .8s var(--spr),translate .6s var(--ease),box-shadow .4s,opacity .4s}
+:is(.btn,.chip,.card,.role,.cz,.lst a,.help button,#tabbar button,.tools button,#bk,.cnav>button,.paths button,.wg):active{scale:.965;transition-duration:.3s}
+:is(.btn,.chip,.tools button,#bk,.cnav>button,.paths button,#tabbar button):active{scale:.93}
+.rp{animation:rp .9s var(--ease) forwards}
+#tabbar button{transition:scale .8s var(--spr),translate .45s var(--ease),background .3s,color .3s}#tabbar .sy{transition:scale .4s var(--ease)}#pill{transition:left .75s var(--spr),width .75s var(--spr),opacity .3s}
+#ptr{transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),border-radius .5s var(--ease),opacity .3s,background .3s}#ptr.lock{transition:transform .45s var(--ease),width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),border-radius .5s var(--ease),opacity .3s,background .3s}
+.hx .ik{transition:scale .45s var(--ease)}#pn{transition:transform .75s var(--ease)}#sh .bk{transition:opacity .5s}
+.pg.cur .wrap>h2,.pg.cur .wrap>.lede,.pg.cur .wrap>.eyebrow{animation-duration:.95s}
 </style></head><body>
 <nav id="nav"><div class="wrap"><button id="bk" hidden aria-label="Back" data-i="chev"></button><b id="nt">Lance Ocampo</b><div class="tools"><button id="sb" aria-label="Search" data-i="search"></button><button id="th" aria-label="Switch light and dark theme"></button></div></div><div id="bar"></div></nav>
 <main>
@@ -235,7 +258,7 @@ function show(r){$$('.pg').forEach(p=>p.classList.remove('cur'));let t=TT[r.k];i
 function cnt(el){const to=+el.dataset.to;if(reduce||el.dataset.d===location.hash+to)return;el.dataset.d=location.hash+to;const s=performance.now(),f=x=>{const p=Math.min(1,(x-s)/1100);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function rGo(){const r=parse();if(cur&&cur.key===r.key){if(pcb){const f=pcb;pcb=null;f()}return}
  const dir=!cur?'none':r.l>cur.l?'push':r.l<cur.l?'pop':'tab',run=()=>{if(cur)sc[cur.key]=scrollY;show(r);scrollTo({top:dir==='pop'?(sc[r.key]||0):0,behavior:'instant'});cur=r;if(pcb){const f=pcb;pcb=null;requestAnimationFrame(()=>requestAnimationFrame(f))}};
- root.dataset.nv=dir;if(cur&&document.startViewTransition&&!reduce){const vt=document.startViewTransition(run);vt.ready.catch(()=>{});vt.finished.catch(()=>{})}else run()}
+ root.dataset.nv=dir;if(cur){const o=['home','projects','experience','certificates','contact'];root.dataset.td=o.indexOf(r.k)<o.indexOf(cur.k)?'l':'r'}if(cur&&document.startViewTransition&&!reduce){const vt=document.startViewTransition(run);vt.ready.catch(()=>{});vt.finished.catch(()=>{})}else run()}
 function nav(r,cb){pcb=cb||null;const h='#/'+r;if(location.hash===h||(!r&&(location.hash===''||location.hash==='#/')))rGo();else{deep++;location.hash=h}}
 addEventListener('hashchange',rGo);
 $('#bk').onclick=()=>{if(deep>0){deep--;history.back()}else{const r=parse();nav(r.i!=null?r.k:'')}};
