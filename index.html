@@ -223,7 +223,7 @@ $('#cp').onclick=()=>go(+car.dataset.k-1);$('#cn').onclick=()=>go(+car.dataset.k
 const LV={home:1,projects:1,experience:1,certificates:1,contact:1,toolbox:2,beyond:2},TT={home:'Lance Ocampo',projects:'Projects',experience:'Experience',certificates:'Certificates',toolbox:'Toolbox',contact:'Contact',beyond:'Beyond data'},AR={projects:P,experience:R,certificates:W};
 const DT={projects:i=>P[i].n,experience:i=>R[i].n,certificates:i=>W[i][0]};
 const DET={
- projects:i=>{const p=P[i];return `<div class="wrap dt"><div class="ic c-${p.c}" style="width:76px;height:76px;font-size:38px;margin-bottom:18px">${I(p.i)}</div><h1>${p.n}</h1><div class="mrow">${meta(p.s)}</div><div class="rl">${roles(p)}</div>${bul(p.b)}${tgs(p.t)}${p.nda?`<p class="ndan">${I('lock')}<span><b>Why only a summary?</b> This was done at Globe Telecom under a non-disclosure agreement. I can talk about how I approached it, not the data or the findings.</span></p>`:''}</div>`},
+ projects:i=>{const p=P[i];return `<div class="wrap dt"><div class="ic c-${p.c}" style="width:76px;height:76px;font-size:38px;margin-bottom:18px">${I(p.i)}</div><h1>${p.n}</h1><div class="mrow">${meta(p.s)}</div><div class="rl">${roles(p)}</div>${bul(p.b)}${p.st?stepper(p.st):''}${tgs(p.t)}${p.nda?`<p class="ndan">${I('lock')}<span><b>Why only a summary?</b> This was done at Globe Telecom under a non-disclosure agreement. I can talk about how I approached it, not the data or the findings.</span></p>`:''}</div>`},
  experience:i=>{const r=R[i],c=r.cert?W.findIndex(w=>w[0]===r.cert):-1;return `<div class="wrap dt"><div class="ic c-${r.c}" style="width:76px;height:76px;font-size:38px;margin-bottom:18px">${I(r.i)}</div><h1>${r.n}</h1><div class="mrow">${meta(r.o+' | '+r.w)}</div>${bul(r.b)}${tgs(r.t)}${c>=0?`<a class="btn" href="#/certificates/${c}">${I('medal')}View certificate</a>`:''}</div>`},
  certificates:i=>{const w=W[i],n=W.length;return `<div class="wrap dt"><img class="cimg" src="${IMG[w[3]]}" alt="${w[0]} certificate"><h1>${w[0]}</h1><div class="mrow">${meta(w[1]+' | '+w[2])}</div><p class="lede">${w[4]}</p><div class="row">${w[5]?`<a class="btn" href="${w[5]}" target="_blank" rel="noopener">${I('seal')}Verify online</a>`:''}<a class="btn g" href="#/certificates/${(i+n-1)%n}">${I('chev')}Previous</a><a class="btn g" href="#/certificates/${(i+1)%n}">Next ${I('arrow')}</a></div></div>`}};
 $('#tabbar').innerHTML=[['','Home','home'],['projects','Projects','grid'],['experience','Experience','case'],['certificates','Certificates','medal'],['contact','Contact','mail']].map(([r,l,n])=>`<button data-r="${r}">${I(n)}<span>${l}</span></button>`).join('');
@@ -285,7 +285,7 @@ setTimeout(()=>say('Hi! I’m Lance.'),1200);setInterval(()=>{if(!document.hidde
 hy();rGo();
 /* ===== v2 layer ===== */
 (()=>{
-const go0=()=>document.body.classList.add('go');setTimeout(go0,12000);
+const go0=()=>document.body.classList.add('go');setTimeout(go0,180000);
 const mesh=document.createElement('div');mesh.id='mesh';mesh.innerHTML='<i></i><i></i><i></i>';document.body.prepend(mesh);
 addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;[...mesh.children].forEach((b,i)=>b.style.translate=`${x*(i+1)*-50}px ${y*(i+1)*-50}px`)});
 /* hero words + avatar eyelids */
@@ -393,8 +393,73 @@ function dataIntro(replay){
   if(t>6400)return end();raf=requestAnimationFrame(frame)}
  raf=requestAnimationFrame(frame)}
 let seen=0;try{seen=sessionStorage.di;sessionStorage.di=1}catch(e){}
-if(seen||reduce)cl.add('go');else dataIntro();
+void 0;
 $('#lst').insertAdjacentHTML('beforeend',`<a href='#/' id='rpl'><span class='ik c-p'>${I('rocket')}</span><div><b>Replay the intro</b><small>Watch messy data become an answer</small></div>${I('chev')}</a>`);
-$('#rpl').onclick=e=>{e.preventDefault();dataIntro(1)};
+$('#rpl').onclick=e=>{e.preventDefault();window.hook(1)};
 })();
+/* ===== v4: slow story intro + email fix + case-file payoff ===== */
+(()=>{try{
+const cl=document.body.classList;
+const sty=document.createElement('style');sty.textContent=`.stp{list-style:none;padding:0;margin:8px 0 26px;display:grid;max-width:40em}.stp li{display:flex;gap:16px;padding-bottom:22px;position:relative;animation:pgin .8s var(--ease) both;animation-delay:calc(var(--i)*.14s + .2s)}.stp li:before{content:'';position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}.stp li:last-child:before{display:none}.stp b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--aci);font-size:15px;flex:none}.stp span{padding-top:4px;font-size:18px;line-height:1.4}.stp small{display:block;color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-bottom:2px}`;document.head.append(sty);
+P[3].st=[['Look','Pulled the data with SQL.'],['Find','Found hours of poor service that nobody was tracking.'],['Design','Designed a way to predict problems early and fix them before customers notice.'],['Lead','Led the team from the first question to the final pitch.'],['Propose','Wrote a plan for a small trial.']];
+window.stepper=a=>`<h3 class='sub'>How I worked</h3><ol class='stp'>${a.map(([t,x],i)=>`<li style='--i:${i}'><b>${i+1}</b><span><small>${t}</small>${x}</span></li>`).join('')}</ol>`;
+/* email: works on laptops without a mail app */
+$('#send').onclick=()=>{const need=($('#needs [aria-pressed=true]')||{}).textContent,m=$('#fmsg').value.trim(),n=$('#fname').value.trim();if(!need&&!m){toast('Pick what you need, or write a few words.');return}
+ const sub='Portfolio message: '+(need||'Hello'),body=(m||'Hi Lance,')+'\n\n'+(n?'From: '+n:''),e=encodeURIComponent,u={gm:`https://mail.google.com/mail/?view=cm&fs=1&to=${EM}&su=${e(sub)}&body=${e(body)}`,ol:`https://outlook.live.com/mail/0/deeplink/compose?to=${EM}&subject=${e(sub)}&body=${e(body)}`,mt:`mailto:${EM}?subject=${e(sub)}&body=${e(body)}`};
+ if(matchMedia('(pointer:coarse)').matches){location.href=u.mt;return}
+ sheet(`<h3>Send your message</h3><p class='why'>Choose where to send it from. Nothing is sent until you press send there.</p><div class='row'><a class='btn' href='${u.gm}' target='_blank' rel='noopener'>Gmail</a><a class='btn g' href='${u.ol}' target='_blank' rel='noopener'>Outlook</a><a class='btn g' href='${u.mt}'>Email app</a><button class='btn g' id='cpm'>Copy message</button></div>`);
+ $('#cpm').onclick=()=>{const tx=`To: ${EM}\nSubject: ${sub}\n\n${body}`;(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{shut();toast('Message copied')},()=>toast('Copy failed. Email me directly.'))}};
+/* the story intro */
+function hook(){
+ const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+ const st=document.createElement('style');st.textContent=`#hk{position:fixed;inset:0;z-index:450;background:radial-gradient(90% 70% at 50% 38%,#0c1226,#05060a);color:#e7e9ee;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;clip-path:circle(150% at var(--ox,50%) var(--oy,50%));transition:clip-path 1s cubic-bezier(.32,.72,0,1);touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}#hk.out{clip-path:circle(0% at var(--ox,50%) var(--oy,50%))}#hk canvas{position:absolute;inset:0;width:100%;height:100%}#hk .c{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:calc(24px + env(safe-area-inset-top,0px));color:#7d8496;transition:opacity .4s}#hk .q{position:absolute;left:0;right:0;top:calc(13% + env(safe-area-inset-top,0px));text-align:center;font-size:clamp(14px,3.4vw,19px);min-height:1.6em;transition:opacity .6s}#hk .r{position:absolute;left:0;right:0;top:calc(13% + 34px + env(safe-area-inset-top,0px));text-align:center;color:#30d158;opacity:0;transition:opacity .6s}#hk .box{position:absolute;left:0;right:0;bottom:calc(19vh + env(safe-area-inset-bottom,0px));padding-inline:24px;text-align:center;transition:opacity .45s}#hk .m{font:700 clamp(24px,5.2vw,48px)/1.12 -apple-system,Inter,system-ui,sans-serif;letter-spacing:-.035em;color:#f5f5f7;max-width:17em;margin:0 auto;text-wrap:balance}#hk .s{font:400 clamp(15px,2.3vw,20px)/1.4 -apple-system,Inter,sans-serif;color:#9aa0b2;margin:14px auto 0;max-width:30em;text-wrap:balance}#hk .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(14px);animation:hkw 1s cubic-bezier(.32,.72,0,1) calc(var(--i)*110ms) forwards}@keyframes hkw{to{opacity:1;filter:none;transform:none}}#hk .hp{position:absolute;left:50%;bottom:calc(4.5vh + env(safe-area-inset-bottom,0px));translate:-50% 0;display:flex;gap:6px}#hk .hp i{width:30px;height:3px;border-radius:3px;background:#ffffff26;overflow:hidden}#hk .hp b{display:block;height:100%;width:0;background:#fff}#hk .h{position:absolute;left:0;right:0;bottom:calc(8vh + env(safe-area-inset-bottom,0px));text-align:center;color:#5b6274;font-size:12px;padding-inline:20px;transition:opacity .4s}#hk .k{position:absolute;right:20px;top:calc(16px + env(safe-area-inset-top,0px));background:#ffffff1c;color:#fff;border:0;border-radius:99px;padding:10px 18px;min-height:44px;font:inherit;cursor:pointer}#hk .cta{position:absolute;left:0;right:0;bottom:calc(8vh + env(safe-area-inset-bottom,0px));display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding-inline:20px;opacity:0;pointer-events:none;translate:0 20px;transition:opacity .9s,translate 1s var(--ease)}#hk .cta.on{opacity:1;pointer-events:auto;translate:0 0}#hk .cta button{border:0;border-radius:99px;padding:15px 28px;min-height:50px;font:600 17px -apple-system,Inter,sans-serif;cursor:pointer}#hk .p{background:#fff;color:#05060a}#hk .g{background:#ffffff1c;color:#fff}#hk button{transition:scale .5s var(--spr)}#hk button:hover{scale:1.05}#hk button:active{scale:.94}`;
+ const d=document.createElement('div');d.id='hk';d.setAttribute('role','dialog');d.setAttribute('aria-label','Introduction');
+ d.innerHTML=`<canvas></canvas><div class='c'></div><div class='q'></div><div class='r'>&#10003; 1 row returned</div><div class='box'></div><div class='h'>Tap anywhere to continue. Move your cursor or finger through the data.</div><div class='cta'><button class='p'>Show me the work &#8594;</button><button class='g'>Enter the portfolio</button></div><div class='hp'>${'<i><b></b></i>'.repeat(5)}</div><button class='k'>Skip intro</button>`;
+ document.body.append(st,d);document.body.style.overflow='hidden';
+ const cv=d.querySelector('canvas'),cx=cv.getContext('2d');cv.width=W*dpr;cv.height=H*dpr;
+ const two=W<640,fs=Math.min(two?W*.26:W*.115,150)*dpr,lines=two?['Lance','Ocampo']:['Lance Ocampo'];
+ const oc=document.createElement('canvas');oc.width=cv.width;oc.height=cv.height;const o=oc.getContext('2d');
+ o.fillStyle='#fff';o.font=`800 ${fs}px -apple-system,Inter,system-ui,sans-serif`;o.textAlign='center';o.textBaseline='middle';
+ lines.forEach((l,i)=>o.fillText(l,cv.width/2,cv.height*.42+(i-(lines.length-1)/2)*fs));
+ const img=o.getImageData(0,0,oc.width,oc.height).data;let step=Math.round(3.2*dpr),B;
+ for(;;step++){B=[];for(let y=0;y<oc.height;y+=step)for(let x=0;x<oc.width;x+=step)if(img[(y*oc.width+x)*4+3]>128)B.push([x,y]);if(B.length<1500)break}
+ const N=Math.max(B.length,900),PC=['#4aa3ff','#b98cff','#5ad7f0','#ff6b8b','#ffb340','#4cd964'],bars=6,bw=cv.width*(two?.11:.07),gap=bw*.6,tw=bars*bw+(bars-1)*gap,bx0=cv.width/2-tw/2,base=cv.height*.56,maxh=cv.height*.3,ps=[];
+ for(let i=0;i<N;i++){const b=B[i%B.length],k=i%bars,h=maxh*(.2+.8*k/(bars-1)),a=Math.random()*6.283,sp=Math.sqrt(Math.random())*14*dpr;ps.push({x:cv.width/2+Math.cos(a)*8,y:cv.height*.42+Math.sin(a)*8,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,bx:b[0],by:b[1],qx:bx0+k*(bw+gap)+Math.random()*bw,qy:base-Math.random()*h,c0:PC[i%6],c1:`hsl(${205+b[0]/cv.width*130},90%,64%)`,c2:`hsl(${200+k*26},90%,62%)`,dl:Math.random()*900,s:(1.3+Math.random()*1.4)*dpr})}
+ const DL=['NULL','#N/A','???','-999','dup','typo','NaN','missing','0000'].map(t=>({t,x:Math.random()*.8+.1,y:Math.random()*.7+.1,p:Math.random()*6}));
+ let mx=-999,my=-999;d.addEventListener('pointermove',e=>{mx=e.clientX*dpr;my=e.clientY*dpr});d.addEventListener('pointerleave',()=>{mx=my=-999});
+ const cap=d.querySelector('.c'),q=d.querySelector('.q'),rr=d.querySelector('.r'),box=d.querySelector('.box'),hint=d.querySelector('.h'),cta=d.querySelector('.cta'),segs=[...d.querySelectorAll('.hp b')];
+ const SQL=[['SELECT','#ff6b8b'],[' ',''],['signal','#5ad7f0'],[' ',''],['FROM','#ff6b8b'],[' ',''],['noise','#ffb340'],[';','#7d8496']],chars=[];SQL.forEach(([s,c])=>[...s].forEach(ch=>chars.push([ch,c])));
+ const CH=[{l:'// 01  a blank screen',m:'Every number hides a story.',s:'',d:4800},{l:'// 02  raw data',m:'Most of it is noise.',s:'Duplicates, blanks, typos and outliers.',d:6200},{l:'// 03  clean, model, explain',m:'Finding the signal is my job.',s:'I\u2019m Lance, a data analyst.',d:6400},{l:'// 04  a real finding',m:'One of my projects found hours of poor service nobody was tracking.',s:'At Globe Telecom. I can\u2019t share the data, but I can show you how I worked.',d:7200},{l:'// 05  your turn',m:'Want to see how I found it?',s:'',d:0}];
+ const words=(s,o=0)=>s.split(' ').map((w,i)=>`<span class='w' style='--i:${i+o}'>${w}</span>`).join(' ');
+ let ch=0,cs=performance.now(),last=cs,raf,done=0,qk='';
+ function enter(i){ch=i;cs=performance.now();cap.style.opacity=0;box.style.opacity=0;setTimeout(()=>{if(done)return;const c=CH[i];cap.textContent=c.l;cap.style.opacity=1;box.innerHTML=`<h2 class='m'>${words(c.m)}</h2>`+(c.s?`<p class='s'>${words(c.s,c.m.split(' ').length+2)}</p>`:'');box.style.opacity=1},i?450:0);hint.style.opacity=i<4?1:0;cta.classList.toggle('on',i===4);if(i===4)setTimeout(()=>{if(!done)cta.querySelector('.p').focus({preventScroll:true})},1200)}
+ function end(route,e){if(done)return;done=1;cancelAnimationFrame(raf);removeEventListener('keydown',kd);if(e&&e.clientX!=null){d.style.setProperty('--ox',e.clientX+'px');d.style.setProperty('--oy',e.clientY+'px')}d.classList.add('out');cl.add('go');document.body.style.overflow='';setTimeout(()=>{d.remove();st.remove();if(route)nav(route)},1050)}
+ const kd=e=>{if(e.key==='Escape')end();else if((e.key==='ArrowRight'||e.key===' ')&&ch<4&&!e.target.closest('button')){e.preventDefault();enter(ch+1)}};addEventListener('keydown',kd);
+ d.addEventListener('click',e=>{if(e.target.closest('button'))return;if(ch<4)enter(ch+1)});
+ d.querySelector('.k').onclick=e=>end('',e);d.querySelector('.g').onclick=e=>end('',e);d.querySelector('.p').onclick=e=>end('projects/3',e);
+ function frame(now){if(done)return;try{
+  const ct=now-cs,f=Math.min(2.2,(now-last)/16.7);last=now;if(ch<4&&ct>CH[ch].d)enter(ch+1);
+  segs.forEach((b,i)=>b.style.width=(i<ch?100:i===ch?(ch<4?Math.min(100,ct/CH[ch].d*100):100):0)+'%');
+  if(ch===1||ch===2){const n=ch===2?chars.length:Math.max(0,Math.min(chars.length,Math.floor((ct-1300)/75))),cur=ch===1&&(Math.floor(now/500)%2===0||n<chars.length)?1:0,k=n+'|'+cur;if(k!==qk){qk=k;q.innerHTML=chars.slice(0,n).map(([c,kc])=>`<i style='font-style:normal;color:${kc||'inherit'}'>${c===' '?'&nbsp;':c}</i>`).join('')+(cur?`<i style='font-style:normal;color:#fff'>&#9610;</i>`:'')}}
+  q.style.opacity=ch===1||ch===2?1:0;rr.style.opacity=ch===2&&ct>2800?1:0;
+  cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);
+  const la=ch===0?Math.min(1,Math.max(0,(ct-2200)/1600))*.9:ch===1?1:ch===2?Math.max(0,1-ct/700):0;
+  if(la>0){cx.font=`${12*dpr}px ui-monospace,monospace`;DL.forEach(l=>{cx.fillStyle=`rgba(255,107,139,${la*(.5+.35*Math.sin(now/200+l.p))})`;cx.fillText(l.t,(l.x+Math.sin(now/700+l.p)*.01)*cv.width,l.y*cv.height)})}
+  cx.globalAlpha=ch===0?Math.min(1,ct/1800):1;const R=120*dpr;
+  for(const p of ps){let tx=null,ty,col=p.c0,sp=.014,dm=.84;
+   if(ch===2&&ct>p.dl*1.4){tx=p.bx;ty=p.by;col=p.c1;sp=.007;dm=.88}
+   else if(ch>=3){if(ch===3&&ct<p.dl*1.6){tx=p.bx;ty=p.by;col=p.c1}else{tx=p.qx;ty=p.qy;col=p.c2;if(ch===4){tx+=Math.sin(now/700+p.dl)*2*dpr;ty+=Math.cos(now/900+p.dl)*2*dpr}}sp=.007;dm=.88}
+   if(tx!==null){p.vx+=(tx-p.x)*sp*f;p.vy+=(ty-p.y)*sp*f;const dd=Math.pow(dm,f);p.vx*=dd;p.vy*=dd}
+   else{const j=(ch===1?.9:.5)*dpr*f;p.vx+=(Math.random()-.5)*j;p.vy+=(Math.random()-.5)*j;const dd=Math.pow(ch===0?.985:.96,f);p.vx*=dd;p.vy*=dd}
+   const dx=p.x-mx,dy=p.y-my,dist=Math.hypot(dx,dy);if(dist<R&&dist>0){const F=(1-dist/R)*4*dpr;p.vx+=dx/dist*F;p.vy+=dy/dist*F}
+   p.x+=p.vx*f;p.y+=p.vy*f;if(tx===null){if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1}
+   cx.fillStyle=col;cx.fillRect(p.x,p.y,p.s,p.s)}
+  cx.globalAlpha=1;
+  if(ch>=3){const pr=ch===3?Math.min(1,Math.max(0,(ct-2400)/1800)):1,x0=bx0,y0=base,x1=bx0+tw,y1=base-maxh*1.2;cx.setLineDash([8*dpr,8*dpr]);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=2*dpr;cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x0+(x1-x0)*pr,y0+(y1-y0)*pr);cx.stroke();cx.setLineDash([]);if(pr>.98){cx.fillStyle='#30d158';cx.font=`${15*dpr}px ui-monospace,monospace`;cx.fillText('signal',x1-70*dpr,y1-12*dpr)}}
+  raf=requestAnimationFrame(frame)}catch(e){console.error(e);end()}}
+ enter(0);raf=requestAnimationFrame(frame)}
+window.hook=hook;
+let s2=0;try{s2=sessionStorage.hk;sessionStorage.hk=1}catch(e){}
+if(s2||reduce)cl.add('go');else hook();
+}catch(err){console.error(err);const o=document.getElementById('hk');if(o)o.remove();document.body.style.overflow='';document.body.classList.add('go')}})();
 </script></body></html>
