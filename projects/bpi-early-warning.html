@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BPI early warning system | Lance Ocampo</title>
+<meta name="description" content="A project on the early warning signs of money trouble, using synthetic data.">
+<link rel="canonical" href="https://lrmocampo.github.io/projects/bpi-early-warning.html">
+<meta property="og:title" content="BPI early warning system | Lance Ocampo"><meta property="og:description" content="A project on the early warning signs of money trouble, using synthetic data."><meta property="og:type" content="website"><meta property="og:url" content="https://lrmocampo.github.io/projects/bpi-early-warning.html"><meta property="og:image" content="https://lrmocampo.github.io/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M7 23V17M13 23V12M19 23V15M25 23V7' stroke='%236cc4ff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-demo="bpi" class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav dark"><nav class="wrap" aria-label="Main"><a class="me" href="../index.html">Lance Ocampo</a><a href="../index.html#projects" aria-current="page">Projects</a><a href="../index.html#experience">Experience</a><a class="opt" href="../certificates.html">Certificates</a><a href="../index.html#contact">Contact</a></nav></header>
+<main id="main">
+<section class="top stage" data-dark><canvas class="world" data-shape="bpi" aria-hidden="true"></canvas><div class="shade"></div><div class="wrap"><p class="name">BPI early warning system</p><h1>What does money trouble look like early on?</h1><p class="big">A project on the early warning signs of money trouble, using synthetic data.</p><dl class="facts"><div><dt>Role</dt><dd>Project lead and data analyst</dd></div><div><dt>Where</dt><dd>Ayala Group internship, 2026</dd></div><div><dt>Tools</dt><dd>Python, Excel</dd></div><div><dt>Data</dt><dd>300,000 synthetic rows</dd></div></dl><div class="acts"><button class="btn hold" type="button">Hold to lift them out</button></div><p class="made">Illustration, not project data.</p></div></section>
+<section class="wrap"><div class="panel demo"><div class="ph"><h2>Where would you draw the line?</h2><p>Each dot is a customer. Orange ones are heading for trouble. Everyone to the right of the line gets a call.</p></div><div class="ctl"><label class="rng"><span>Flag customers above a score of<output id="cutOut">55</output></span><input type="range" id="cut" min="10" max="90" value="55" step="1"></label></div><svg id="art" viewBox="0 0 1000 380" role="img" aria-label="Two hundred example customers arranged by risk score, with an adjustable cut-off line."></svg><div class="nums" aria-live="polite"><div><b id="nHit">0</b><span>struggling customers caught</span></div><div><b id="nMiss">0</b><span>struggling customers missed</span></div><div><b id="nFalse">0</b><span>calls to customers who are fine</span></div></div><p class="made"><b>Made-up example.</b> These 200 customers show the trade-off behind any risk score. They are not from the project’s data.</p></div></section>
+<section><div class="wrap sec"><div class="story"><h2>The question</h2><div><p>Which signs show up in a customer’s data before they fall behind?</p></div></div><div class="story"><h2>What I did</h2><div><p>I explored a 300,000-row synthetic banking dataset, which means realistic but computer-made records, to find early signs of financial distress.</p></div></div><div class="story"><h2>What I delivered</h2><div><ul><li>A report with charts and an interactive risk-scoring framework, called the Financial Wellness Score.</li><li>Customer personas, so the numbers describe people.</li><li>An intervention matrix that matches each level of risk with a way to help.</li></ul></div></div></div></section>
+<section class="grey"><div class="wrap" style="padding-block:64px"><a class="next" href="nap-profiling.html"><span class="big">Next project</span><h2>Project NAP Profiling</h2></a></div></section>
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../certificates.html">Certificates</a><a href="https://github.com/lrmocampo">GitHub</a><a href="mailto:lrm.ocampo.ph@gmail.com">Email</a></nav>
+<p>Leigh Ryan Mackenzie Q. Ocampo, BS Electronics Engineering, cum laude, Technological University of the Philippines Taguig.</p>
+<p>Internet speed data: <a href="https://registry.opendata.aws/speedtest-global-performance/">Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps</a>. Based on analysis by Ookla of Speedtest Intelligence® data for Q1 2019 to Q3 2026. Provided by Ookla and accessed November 2026. Ookla trademarks used under license and reprinted with permission. Changes made: speeds were matched to cities and towns, averaged and ranked. The adapted data on this site is shared under the same licence, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Population: Philippine Statistics Authority, 2020 census. Boundaries: NAMRIA and PSA via OCHA, CC BY-IGO.</p></div></footer>
+<script src="../world.js"></script><script src="../site.js"></script><script src="../demos.js"></script>
+</body>
+</html>
